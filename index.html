@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Día del Cariño</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #010011 0%, #08013c 99%, #051071 100%);
+    overflow-x:hidden; /* Evitar scroll horizontal */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    flex-direction:column;
+    padding: 20px; /* Margen para pantallas pequeñas */
+    box-sizing: border-box;
+}
+
+.corazon-contenedor {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.corazon-contenedor:hover {
+    transform: scale(1.05);
+}
+
+.corazon{
+    position: relative;
+    /* Tamaño reducido para que quepa en celular */
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, #ff0000, #ff0000);
+    transform: rotate(-45deg);
+    animation: latir 1.2s infinite;
+    box-shadow: 0 0 40px rgba(255,0,0,0.5);
+    margin: 50px auto; /* Centrar corazón */
+}
+
+.corazon::before,
+.corazon::after{
+    content:"";
+    position:absolute;
+    width:150px;
+    height:150px;
+    background: linear-gradient(135deg, #ff0000, #ff0000);
+    border-radius:50%;
+}
+
+.corazon::before{
+    top:-75px;
+    left:0;
+}
+
+.corazon::after{
+    left:75px;
+    top:0;
+}
+
+.texto{
+    position:absolute;
+    transform: rotate(45deg);
+    color:white;
+    font-size:18px; /* Texto más pequeño */
+    font-weight:bold;
+    text-align:center;
+    width:150px;
+    top: 55px;
+    left:0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+.boton{
+    margin-top:40px;
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:50px;
+    background: #fff;
+    color: #ff4d6d;
+    font-weight:bold;
+    cursor:pointer;
+    transition: all 0.3s ease;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.boton:hover{
+    transform: scale(1.1);
+    background: #ff4d6d;
+    color: white;
+}
+
+.mensaje{
+    margin-top:30px;
+    font-size:20px; /* Texto más pequeño */
+    color: #b30000;
+    font-weight:bold;
+    display:none;
+    text-align:center;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.7);
+    padding: 15px;
+    border-radius: 15px;
+    animation: aparecer 1s ease-in-out;
+    width: 90%; /* Ancho ajustado */
+    max-width: 400px;
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:scale(0.5);}
+    to{opacity:1; transform:scale(1);}
+}
+
+/* Corazones flotando */
+.corazon-flotante{
+    position:absolute;
+    width:15px; /* Más pequeños */
+    height:15px;
+    background:red;
+    transform: rotate(-45deg);
+    animation: flotar 4s linear forwards;
+    z-index: 1;
+}
+
+.corazon-flotante::before,
+.corazon-flotante::after{
+    content:"";
+    position:absolute;
+    width:15px;
+    height:15px;
+    background:red;
+    border-radius:50%;
+}
+
+.corazon-flotante::before{
+    top:-7.5px;
+    left:0;
+}
+
+.corazon-flotante::after{
+    left:7.5px;
+    top:0;
+}
+
+@keyframes flotar{
+    0%{
+        opacity:1;
+        transform: translateY(0) rotate(-45deg) scale(1);
+    }
+    100%{
+        opacity:0;
+        transform: translateY(-300px) rotate(-45deg) scale(1.5);
+    }
+}
+
+/* Latido */
+@keyframes latir {
+    0% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.1); }
+    100% { transform: rotate(-45deg) scale(1); }
+}
+
+/* Ajustes adicionales para pantallas muy pequeñas */
+@media (max-width: 400px) {
+    .corazon { width: 120px; height: 120px; }
+    .corazon::before, .corazon::after { width: 120px; height: 120px; }
+    .corazon::before { top: -60px; }
+    .corazon::after { left: 60px; }
+    .texto { width: 120px; top: 35px; font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+    <source src="cancion.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="corazon-contenedor" onclick="sorpresa()">
+    <div class="corazon">
+        <div class="texto">
+            Quieres ser<br>mi San Valentin?
+        </div>
+    </div>
+</div>
+
+<button class="boton" onclick="sorpresa()">✨ ¡Si!Preciona aqui✨</button>
+
+<div class="mensaje" id="mensaje">
+    💌 TE AMO MUCHO, <span id="nombre-persona"></span>! 💌
+</div>
+
+<script>
+// --- CONFIGURACIÓN ---
+const NOMBRE_ESPECIAL = "MI FATI";
+// ---------------------
+
+function sorpresa(){
+    const musica = document.getElementById("musica");
+    musica.play().catch(e => console.log("La música requiere interacción"));
+
+    document.getElementById("nombre-persona").innerText = NOMBRE_ESPECIAL;
+    document.getElementById("mensaje").style.display = "block";
+
+    for(let i = 0; i < 20; i++){
+        setTimeout(crearCorazon, i * 150);
+    }
+}
+
+function crearCorazon(){
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon-flotante");
+    
+    corazon.style.left = Math.random() * window.innerWidth + "px";
+    
+    const size = Math.random() * 10 + 5;
+    corazon.style.width = size + "px";
+    corazon.style.height = size + "px";
+    
+    corazon.style.setProperty('--size', size + 'px');
+    
+    corazon.style.bottom = "-50px";
+    corazon.style.background = Math.random() > 0.5 ? '#ff4d6d' : '#ff758c';
+    
+    const styleSheet = document.styleSheets[0];
+    styleSheet.insertRule(`.corazon-flotante::before, .corazon-flotante::after { background: inherit; }`, styleSheet.cssRules.length);
+
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 4000);
+}
+</script>
+
+</body>
+</html>
